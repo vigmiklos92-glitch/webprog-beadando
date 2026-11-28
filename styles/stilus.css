@@ -43,7 +43,6 @@ header h2 {
     font-weight: normal;
 }
 
-/* Vízszintes, szükség esetén több sorba törő menü */
 nav {
     background-color: #303030;
     border-radius: 10px;
@@ -94,7 +93,6 @@ nav li.active a {
     color: #96351d;
 }
 
-/* A képek és videók ne lógjanak ki a tartalomból */
 #content img,
 #content video {
     max-width: 100%;
@@ -105,6 +103,123 @@ nav li.active a {
     max-width: 100%;
 }
 
+#content fieldset {
+    border: 1px solid #e2e6ea;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 0 0 20px;
+}
+
+#content legend {
+    font-weight: bold;
+    padding: 0 6px;
+}
+
+#content .mezo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 500px;
+    margin-bottom: 16px;
+}
+
+#content label {
+    font-weight: bold;
+}
+
+#content input[type="text"],
+#content input[type="password"],
+#content textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    background-color: white;
+}
+
+#content textarea {
+    resize: vertical;
+}
+
+#content input:focus,
+#content textarea:focus {
+    outline: none;
+    border-color: #a83b20;
+    box-shadow: 0 0 0 3px rgba(168, 59, 32, 0.15);
+}
+
+#content button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #a83b20;
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#content button:hover,
+#content button:focus-visible {
+    background-color: #872f19;
+}
+
+#content .hiba {
+    color: #991b1b;
+    font-size: 0.9rem;
+}
+
+#content .hibak,
+#content .siker {
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+
+#content .hibak p,
+#content .siker p {
+    margin: 4px 0;
+}
+
+#content .hibak {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+#content .siker {
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+#content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#content th,
+#content td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#content th {
+    background-color: #303030;
+    color: white;
+}
+
+#content tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+#content tbody tr:hover {
+    background-color: #fbeee8;
+}
+
 footer {
     padding: 16px 20px;
     background-color: #303030;
@@ -112,7 +227,6 @@ footer {
     border-radius: 10px;
 }
 
-/* Keskeny képernyők beállításai */
 @media (max-width: 600px) {
     header,
     #wrapper,
@@ -137,5 +251,11 @@ footer {
     nav a {
         padding: 8px 10px;
         font-size: 0.95rem;
+    }
+
+    #content th,
+    #content td {
+        padding: 8px 6px;
+        font-size: 0.85rem;
     }
 }
