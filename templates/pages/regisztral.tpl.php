@@ -1,15 +1,6 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Regisztráció</title>
-        <meta charset="utf-8">
-    </head>
-    <body>
-        <?php if(isset($uzenet)) { ?>
-            <h1><?= $uzenet ?></h1>
-            <?php if($ujra) { ?>
-                <a href="belepes">Próbálja újra!</a>
-            <?php } ?>
-        <?php } ?>
-    </body>  
-</html>
+<?php if (isset($uzenet)): ?>
+    <h2><?= $uzenet ?></h2>
+    <?php if ($ujra): ?>
+        <p><a href="belepes">Próbálja újra!</a></p>
+    <?php endif; ?>
+<?php endif; ?>

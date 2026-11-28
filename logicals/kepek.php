@@ -8,7 +8,7 @@ $bejelentkezve = isset($_SESSION['login']) && !empty($_SESSION['login']);
 $kepek_mappa = __DIR__ . '/../images/galeria';
 $kepek_url_alap = 'images/galeria';
 $engedelyezett_kiterjesztesek = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
-$max_meret_bajtok = 3 * 1024 * 1024; // 3 MB
+$max_meret_bajtok = 3 * 1024 * 1024;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['kep_feltoltes'])) {
     if (!$bejelentkezve) {

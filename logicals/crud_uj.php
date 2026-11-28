@@ -8,7 +8,6 @@ if (!isset($_SESSION['login'])) {
     exit;
 }
 
-// Az űrlaphoz tartozó biztonsági azonosító.
 if (empty($_SESSION['crud_token'])) {
     $_SESSION['crud_token'] = bin2hex(random_bytes(32));
 }
@@ -58,7 +57,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':kezdev' => (int) $kezdev
             ]);
 
-            // Sikeres mentés után visszatérünk a listához.
             header('Location: crud', true, 303);
             exit;
         } catch (PDOException $e) {
