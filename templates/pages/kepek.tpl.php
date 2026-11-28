@@ -8,7 +8,7 @@
         <h3>Új kép feltöltése</h3>
 
         <?php if (!empty($kepek_uzenetek)): ?>
-            <div class="kepek-uzenetek" role="status">
+            <div class="siker" role="status">
                 <?php foreach ($kepek_uzenetek as $uzenet): ?>
                     <p><?= htmlspecialchars($uzenet, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endforeach; ?>
@@ -16,7 +16,7 @@
         <?php endif; ?>
 
         <?php if (!empty($kepek_hibak)): ?>
-            <div class="kepek-hibak" role="alert">
+            <div class="hibak" role="alert">
                 <?php foreach ($kepek_hibak as $hiba): ?>
                     <p><?= htmlspecialchars($hiba, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php endforeach; ?>
