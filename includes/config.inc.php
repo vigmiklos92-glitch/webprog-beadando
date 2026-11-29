@@ -47,6 +47,16 @@ $oldalak = array(
         'szoveg' => '',
         'menun' => array(0,0)
     ),
+        'crud-modosit' => array(
+        'fajl' => 'crud_modosit',
+        'szoveg' => '',
+        'menun' => array(0,0)
+    ),
+    'crud-torol' => array(
+        'fajl' => 'crud_torol',
+        'szoveg' => '',
+        'menun' => array(0,0)
+    ),
     'uzenetek' => array(
         'fajl' => 'uzenetek',
         'szoveg' => 'Üzenetek',
