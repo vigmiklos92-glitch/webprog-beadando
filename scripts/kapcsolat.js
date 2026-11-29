@@ -17,8 +17,11 @@ document.getElementById('kapcsolat-urlap').addEventListener('submit', function (
         vanHiba = true;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         document.getElementById('email-hiba').textContent = 'Adj meg egy érvényes e-mail címet.';
+        vanHiba = true;
+    } else if (email.length > 100) {
+        document.getElementById('email-hiba').textContent = 'Az e-mail cím legfeljebb 100 karakter lehet.';
         vanHiba = true;
     }
 
