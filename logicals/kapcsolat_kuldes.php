@@ -6,9 +6,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $hibak = [];
 
-$nev = trim($_POST['nev'] ?? '');
-$email = trim($_POST['email'] ?? '');
-$uzenet = trim($_POST['uzenet'] ?? '');
+$nev = is_string($_POST['nev'] ?? null)
+    ? trim($_POST['nev']) : '';
+
+$email = is_string($_POST['email'] ?? null)
+    ? trim($_POST['email']) : '';
+
+$uzenet = is_string($_POST['uzenet'] ?? null)
+    ? trim($_POST['uzenet']) : '';
 
 if ($nev === '') {
     $hibak[] = 'A név megadása kötelező.';
@@ -18,6 +23,8 @@ if ($nev === '') {
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $hibak[] = 'Adj meg egy érvényes e-mail címet.';
+} elseif (mb_strlen($email, 'UTF-8') > 100) {
+     $hibak[] = 'Az e-mail cím legfeljebb 100 karakter lehet.';
 }
 
 if (mb_strlen($uzenet, 'UTF-8') < 10) {
