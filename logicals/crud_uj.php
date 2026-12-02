@@ -40,12 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($hibak)) {
         try {
-            $dbh = new PDO(
-                'mysql:host=localhost;dbname=gyakorlat7;charset=utf8mb4',
-                'root',
-                '',
-                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-            );
+           $dbh = adatbazisKapcsolat();
 
             $utasitas = $dbh->prepare(
                 'INSERT INTO szerelo (nev, kezdev)

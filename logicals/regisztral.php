@@ -1,41 +1,53 @@
 <?php
-if(isset($_POST['felhasznalo']) && isset($_POST['jelszo']) && isset($_POST['vezeteknev']) && isset($_POST['utonev'])) {
+if (
+    isset($_POST['felhasznalo'], $_POST['jelszo'],
+          $_POST['vezeteknev'], $_POST['utonev'])
+) {
     try {
-        $dbh = new PDO('mysql:host=localhost;dbname=gyakorlat7', 'root', '',
-                        array(PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION));
-        $dbh->query('SET NAMES utf8 COLLATE utf8_hungarian_ci');
-        
-        $sqlSelect = "select id from felhasznalok where bejelentkezes = :bejelentkezes";
+        $dbh = adatbazisKapcsolat();
+
+        $sqlSelect = "SELECT id FROM felhasznalok
+                      WHERE bejelentkezes = :bejelentkezes";
         $sth = $dbh->prepare($sqlSelect);
-        $sth->execute(array(':bejelentkezes' => $_POST['felhasznalo']));
-        if($row = $sth->fetch(PDO::FETCH_ASSOC)) {
+        $sth->execute([
+            ':bejelentkezes' => $_POST['felhasznalo']
+        ]);
+
+        if ($sth->fetch(PDO::FETCH_ASSOC)) {
             $uzenet = "A felhasználói név már foglalt!";
-            $ujra = "true";
-        }
-        else {
-            $sqlInsert = "insert into felhasznalok(id, csaladi_nev, uto_nev, bejelentkezes, jelszo)
-                          values(0, :csaladinev, :utonev, :bejelentkezes, :jelszo)";
-            $stmt = $dbh->prepare($sqlInsert); 
-            $stmt->execute(array(':csaladinev' => $_POST['vezeteknev'], ':utonev' => $_POST['utonev'],
-                                 ':bejelentkezes' => $_POST['felhasznalo'], ':jelszo' => sha1($_POST['jelszo']))); 
-            if($count = $stmt->rowCount()) {
+            $ujra = true;
+        } else {
+            $sqlInsert = "INSERT INTO felhasznalok
+                          (csaladi_nev, uto_nev, bejelentkezes, jelszo)
+                          VALUES
+                          (:csaladinev, :utonev, :bejelentkezes, :jelszo)";
+
+            $stmt = $dbh->prepare($sqlInsert);
+            $stmt->execute([
+                ':csaladinev' => $_POST['vezeteknev'],
+                ':utonev' => $_POST['utonev'],
+                ':bejelentkezes' => $_POST['felhasznalo'],
+                ':jelszo' => password_hash(
+                    $_POST['jelszo'],
+                    PASSWORD_DEFAULT
+                )
+            ]);
+
+            if ($stmt->rowCount()) {
                 $newid = $dbh->lastInsertId();
-                $uzenet = "A regisztrációja sikeres.<br>Azonosítója: {$newid}";                     
+                $uzenet = "A regisztrációja sikeres.<br>Azonosítója: {$newid}";
                 $ujra = false;
-            }
-            else {
+            } else {
                 $uzenet = "A regisztráció nem sikerült.";
                 $ujra = true;
             }
         }
-    }
-    catch (PDOException $e) {
-        $uzenet = "Hiba: ".$e->getMessage();
+    } catch (PDOException $e) {
+        error_log($e->getMessage());
+        $uzenet = "A regisztráció most nem sikerült.";
         $ujra = true;
-    }      
-}
-else {
+    }
+} else {
     header("Location: .");
     exit;
 }
-?>

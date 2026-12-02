@@ -1,4 +1,11 @@
-RewriteEngine on
+RewriteEngine On
+
+# Belső programfájlok és adatbázisfájlok védelme.
+RewriteRule ^(includes|logicals|sql|templates)(/|$) - [F,L,NC]
+RewriteRule (^|/)\.git - [F,L,NC]
+RewriteRule \.(sql|md)$ - [F,L,NC]
+
+# A nem létező útvonalakat az index.php kezeli.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ index.php?$1 [L,QSA] 
+RewriteRule ^(.*)$ index.php?$1 [L,QSA]

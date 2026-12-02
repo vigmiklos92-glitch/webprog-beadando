@@ -8,15 +8,8 @@ $uzenetek = [];
 $hiba = '';
 
 try {
-    $dbh = new PDO(
-        'mysql:host=localhost;dbname=gyakorlat7;charset=utf8mb4',
-        'root',
-        '',
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-        ]
-    );
+   $dbh = adatbazisKapcsolat();
+$dbh->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
     $lekerdezes = $dbh->query(
         'SELECT kuldes_ideje, kuldo, nev, email, uzenet

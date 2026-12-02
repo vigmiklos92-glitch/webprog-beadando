@@ -27,15 +27,8 @@ if ($az === false || $az === null) {
 }
 
 try {
-    $dbh = new PDO(
-        'mysql:host=localhost;dbname=gyakorlat7;charset=utf8mb4',
-        'root',
-        '',
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-        ]
-    );
+    $dbh = adatbazisKapcsolat();
+$dbh->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
     // A jelenlegi adatok betöltése.
     $utasitas = $dbh->prepare(
